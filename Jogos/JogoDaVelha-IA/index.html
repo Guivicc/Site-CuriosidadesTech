@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo Da Velha</title>
+    <link rel="stylesheet" href="../../CSS/Jogos/jogoDaVelhaIa/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="shortcut icon" href="../../imagens/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Curiosades de Tecnologia</h1>
+            <p>Tudo aquilo que você sempre quis saber sobre o mundo Tech, em um único lugar</p>
+
+            <span class="material-icons">menu</span>
+
+            <nav>
+                <ul>
+                    <li><a href="../../pagina-inicio/padrao/index.html">Início</a></li>
+                    <li><a href="../../pagina-inicio/noticias/index.html">Noticias</a></li>
+                    <li><a href="../../pagina-inicio/curiosidades/index.html">Curiosidades</a></li>
+                    <li><a href="../../pagina-inicio/jogos/index.html">Jogos</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+            <section class="opcoes active">
+                <div >
+                    <p>Escolha a dificuldade</p>
+                    <input type="radio" name="dificuldade" id="dificuldadeNormal" value="normal" >
+                    <label for="dificuldadeNormal">Normal</label>
+                    <input type="radio" name="dificuldade" id="dificuldadeHard" value="hard">
+                    <label for="dificuldadeHard">Hard</label>
+                </div>
+                <div>
+                    <p>Modo de jogo</p>
+                    <input type="radio" name="gameMode" id="gameModeNormal" value="normal">
+                    <label for="gameModeNormal">Normal</label>
+                    <input type="radio" name="gameMode" id="gameModeInvertido" value="invertido">
+                    <label for="gameModeInvertido">Invertido</label>
+                    <input type="radio" name="gameMode" id="gameMode3pecas" value="dinamico">
+                    <label for="gameMode3pecas">dinamico</label>
+                </div>
+                <div>
+                    <p>Escolha o primeiro a jogar</p>
+                    <input type="radio" name="quemComeca" id="userComeca" value="Player">
+                    <label for="userComeca" >Jogador começa</label>
+                    <input type="radio" name="quemComeca" id="iaComeca" value="IA">
+                    <label for="iaComeca">IA Começa</label>
+                </div>
+                <button type="button" id="confirmar" onclick="validacao()">confirmar</button>
+
+                <p id="erros"></p>
+            </section>
+        
+        <section class="board">
+            <div id="A1" class="casas"></div>
+            <div id="A2" class="casas"></div>
+            <div id="A3" class="casas"></div>
+            <div id="B1" class="casas"></div>
+            <div id="B2" class="casas"></div>
+            <div id="B3" class="casas"></div>
+            <div id="C1" class="casas"></div>
+            <div id="C2" class="casas"></div>
+            <div id="C3" class="casas"></div>
+            <button type="button" onclick="trocarModoJogo()" class="especialLeft">Game mode</button>
+            <p id="resultado"></p>
+            <button type="button" onclick="reset()" class="especialRight">Reset game</button>
+        </section>
+
+        <footer>
+            <p>feito por <a href="https://github.com/guivicc" target="_blank" rel="noopener noreferrer">Guivicc</a></p>
+            <p>design inspirado <a href="https://www.youtube.com/c/CursoemV%C3%ADdeo" target="_blank" rel="noopener noreferrer">Curso em video</a></p>
+        </footer>
+    </main>
+</body>
+<script src="../../javascript/jogos/JogoDaVelhaIA/javascript.js"></script>
+</html>
