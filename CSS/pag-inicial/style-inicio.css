@@ -472,12 +472,11 @@
     /*acima menu e header a baixo conteudo*/
     .lateral{
         grid-area: 2 / -2 / 3 / -1;
-        border: 1px solid var(--cor1);
         width: 90%;
-        margin: 20px 5px 20px 5px;
-        border: 1px solid #83e1ad;
-        box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.171);
+        margin: 20px 0px 20px 10px;
+        
     }
+    
     
     .lateral-X{
         
@@ -489,14 +488,20 @@
     }
 
     .lateral-Clima{
-        
-        border: 1px solid var(--cor1);
-        width: 90%;
-        
+        width: 100%;
         margin-top: 20px;
-        margin: 10px;
+        padding: 0px;
+        margin: 0px;
         box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.171);
+        border: 1px solid var(--cor1);
 
+    }
+
+    .bloco-previsao{
+        border: 1px solid var(--cor1);
+    }
+    .bloco-previsao > p {
+        text-indent: 0px;
     }
 
     section{
