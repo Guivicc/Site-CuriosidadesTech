@@ -1,0 +1,75 @@
+{
+  "name": "X",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "28de10cf-9fe1-4519-b917-8708c25a7f09",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "136f5971-f57b-4992-bb51-34066a636c4e",
+      "name": "Webhook",
+      "webhookId": "28de10cf-9fe1-4519-b917-8708c25a7f09"
+    },
+    {
+      "parameters": {
+        "url": "https://api.twitter.com/2/tweets/search/recent?query=%23Brasil",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a700bc42-665f-4109-8b96-eb4037ff9ac4",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "tfRl7QatKE4jQ1hj",
+          "name": "Bearer Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b90a87c0-488f-4a16-96f4-f540b8305a4f",
+  "meta": {
+    "instanceId": "6892ca11f1193970828bf822ca3a91768b2fd207ffe98152a209e8ce55101d29"
+  },
+  "id": "JIVdD30fkoFJpZZu",
+  "tags": []
+}

@@ -14,8 +14,8 @@ burguer.addEventListener('click', function() {
 
 //X
 
-async function XIS () {
-    const keyn8n = "http://localhost:5678/webhook-test/28de10cf-9fe1-4519-b917-8708c25a7f09"
+async function XIS(){
+    const keyn8n = "http://localhost:5678/webhook/28de10cf-9fe1-4519-b917-8708c25a7f09"
 
     const menu = document.getElementsByClassName('lateral-X')
     const listElement = document.getElementById('tweets-list');
@@ -29,13 +29,13 @@ async function XIS () {
                 console.log("response:", response)
                 console.log("responseData:", responseData)
                 // Navegamos pela estrutura do JSON para chegar na lista de tweets
-                const tweets = responseData[0].data;
+                const tweets = responseData.data;
                 console.log("tweets:", tweets)
                 // Limpa a mensagem "Carregando..."
                 listElement.innerHTML = ''; 
 
                 // Cria um item de lista para cada tweet
-                tweets.forEach(tweet => {
+                tweets.slice(0, 5).forEach(tweet => {
                     const listItem = document.createElement('li');
                     console.log("entrou no forEach.tweets")
                     // Cria um link clicável para o tweet original
@@ -85,7 +85,7 @@ async function usarAsCoordenadas(posicao) {
     console.log(`Coordenadas: ${latitude}, ${longitude}`);
     
     // A partir daqui, você pode continuar com a sua lógica de fetch para o n8n
-    const keyn8nclima = "http://localhost:5678/webhook-test/e615d1e0-0f75-42d0-9067-86e5e52137d2";
+    const keyn8nclima = "http://localhost:5678/webhook/e615d1e0-0f75-42d0-9067-86e5e52137d2";
     const n8nUrlComCoordenadas = `${keyn8nclima}?lat=${latitude}&lon=${longitude}`;
     
     
@@ -176,7 +176,7 @@ async function usarAsCoordenadas(posicao) {
                 divPrevisao.className = 'bloco-previsao';
 
                 divPrevisao.innerHTML = `
-                    <p>Hora:${hora}</p>
+                    <p class="HR">Hora:${hora}</p>
                     <img src="${iconeUrl}" alt="${descricao}">
                     <p>clima:${descricao}</p>
                     <p>Temp:${temperatura}°C</p>

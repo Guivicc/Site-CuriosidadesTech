@@ -1,0 +1,65 @@
+{
+  "name": "clima",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "e615d1e0-0f75-42d0-9067-86e5e52137d2",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f11b6840-77d0-47f9-938d-50cb15832846",
+      "name": "Webhook",
+      "webhookId": "e615d1e0-0f75-42d0-9067-86e5e52137d2"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.openweathermap.org/data/2.5/forecast?lat={{ $json.query.lat }}&lon={{ $json.query.lon }}&appid=db45da94956d77b2a920811a94097a92&units=metric&lang=pt_br",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ad2ef1f7-2745-4ce8-af7b-705f60316fb4",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "50e53e17-5351-4611-8fdf-1f768fb31549",
+  "meta": {
+    "instanceId": "6892ca11f1193970828bf822ca3a91768b2fd207ffe98152a209e8ce55101d29"
+  },
+  "id": "ccV6lFJ9zYKLrqB2",
+  "tags": []
+}

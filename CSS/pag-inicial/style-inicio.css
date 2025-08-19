@@ -480,21 +480,67 @@
     
     .lateral-X{
         
+       
+        width: 100%;
+        margin: 5px 0px;
         border: 1px solid var(--cor1);
-        width: 90%;
-        margin: 10px;
         
         box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.171);
+    }
+
+    .lateral-X > h2{
+        margin: 0px;
+        padding: 10px 0px;
+    }
+
+    .lateral-X > ul > li {
+        text-decoration: none;
+        list-style: none;
     }
 
     .lateral-Clima{
         width: 100%;
         margin-top: 20px;
         padding: 0px;
-        margin: 0px;
+        margin: 10px 0px;
         box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.171);
         border: 1px solid var(--cor1);
+        font-size: 1.1em;
+        text-align: center;
+        
 
+    }
+
+    .lateral-Clima > h2{
+        padding: 20px 0px;
+        margin: 0px;
+
+    }
+
+    .HR{
+        font-size: 1.7em;
+    }
+
+    .bloco-previsao{
+        background-color: var(--cor0);
+    }
+
+    .bloco-previsao > img{
+        padding: 0px;
+        margin: 0px;
+        width: 100px;
+        
+
+    }
+
+    .lateral-X > ul > li {
+        border: 1px solid #83e1ad;
+        margin: 5px;
+    }
+
+    .lateral-X > ul > li > a {
+        color: black;
+        font-size: 1.2em;
     }
 
     .bloco-previsao{
@@ -687,15 +733,58 @@
         margin: 20px;
     }
 
+    .lateral-X > ul > li {
+        text-decoration: none;
+        list-style: none;
+    }
+
     .lateral-Clima{
-        
         border: 1px solid var(--cor1);
         width: 90%;
-        
         margin-top: 20px;
         margin: 20px;
         box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.171);
+        text-align: center;
+    }
 
+    .lateral-Clima > h2{
+        padding: 20px 0px;
+        margin: 0px;
+
+    }
+
+    .HR{
+        font-size: 1.7em;
+    }
+
+    .bloco-previsao{
+        background-color: var(--cor0);
+
+    }
+
+    .bloco-previsao > img{
+        padding: 0px;
+        margin: 0px;
+        width: 100px;
+        
+
+    }
+
+    .lateral-X > ul > li {
+        border: 1px solid #83e1ad;
+        margin: 5px;
+    }
+
+    .lateral-X > ul > li > a {
+        color: black;
+        font-size: 1.2em;
+    }
+
+    .bloco-previsao{
+        border: 1px solid var(--cor1);
+    }
+    .bloco-previsao > p {
+        text-indent: 0px;
     }
 
     section{
