@@ -3,7 +3,6 @@ const menuClima = document.querySelector(".lateral-Clima");
 
 
 burguer.addEventListener('click', function() {
-    console.log('Burger icon clicked');
     var nav = document.querySelector('nav');
     if (nav.style.display === 'block') {
         nav.style.display = 'none';
@@ -12,32 +11,26 @@ burguer.addEventListener('click', function() {
     }
 })
 
-//X
+//  X | twitter
 
 async function XIS(){
     const keyn8n = "http://localhost:5678/webhook/28de10cf-9fe1-4519-b917-8708c25a7f09"
 
     const menu = document.getElementsByClassName('lateral-X')
     const listElement = document.getElementById('tweets-list');
-    console.log("chamando X")
 
         try {
-                console.log("entrando no TRY")
+                
                 const response = await fetch(keyn8n);
                 const responseData = await response.json();
-
-                console.log("response:", response)
-                console.log("responseData:", responseData)
                 // Navegamos pela estrutura do JSON para chegar na lista de tweets
                 const tweets = responseData.data;
-                console.log("tweets:", tweets)
                 // Limpa a mensagem "Carregando..."
                 listElement.innerHTML = ''; 
 
                 // Cria um item de lista para cada tweet
                 tweets.slice(0, 5).forEach(tweet => {
                     const listItem = document.createElement('li');
-                    console.log("entrou no forEach.tweets")
                     // Cria um link clicável para o tweet original
                     const link = document.createElement('a');
                     link.href = `https://twitter.com/anyuser/status/${tweet.id}`;
@@ -66,11 +59,9 @@ async function XIS(){
 function iniciarProcessoDoClima() {
     
     if (navigator.geolocation) {
-        console.log("Pedindo a localização ao navegador...");
-       
         navigator.geolocation.getCurrentPosition(usarAsCoordenadas);
-    } else {
-        console.log("Geolocalização não é suportada por este navegador.");
+    } 
+    else {
         menuClima.textContent = "Geolocalização não é suportada por este navegador."
     }
 }
@@ -81,8 +72,6 @@ async function usarAsCoordenadas(posicao) {
     
     const latitude = posicao.coords.latitude;
     const longitude = posicao.coords.longitude;
-    
-    console.log(`Coordenadas: ${latitude}, ${longitude}`);
     
     // A partir daqui, você pode continuar com a sua lógica de fetch para o n8n
     const keyn8nclima = "http://localhost:5678/webhook/e615d1e0-0f75-42d0-9067-86e5e52137d2";
@@ -95,6 +84,7 @@ async function usarAsCoordenadas(posicao) {
 
             if(!response.ok){
                 console.log("algo errado com o resonse", response)
+                return;
             }
 
            
@@ -117,14 +107,10 @@ async function usarAsCoordenadas(posicao) {
                 ...previsao, // Copia todas as propriedades originais (temp, weather, wind, etc.)
                 dataLocal: dataHoraLocalString // Adiciona a nova propriedade com a data convertida
             };})
-            
-            console.log(responseListLocalTime)
 
             //variaveis de hj total 8 por dia
             
-            const tempoHojeAgora = responseListLocalTime[0]
-
-            console.log(tempoHojeAgora)
+            const tempoHojeAgora = responseListLocalTime[0];
 
             //começar a exibir na tela o tempo de hj
 
@@ -168,9 +154,6 @@ async function usarAsCoordenadas(posicao) {
 
                 //icone
                 const iconeUrl = `https://openweathermap.org/img/wn/${previsao.weather[0].icon}.png`;
-
-
-                console.log(descricao)
                 
                 const divPrevisao = document.createElement('div');
                 divPrevisao.className = 'bloco-previsao';
@@ -201,4 +184,103 @@ async function usarAsCoordenadas(posicao) {
     }
 }
 
- 
+
+// CHAT BOT
+
+const iconBot = document.querySelector('.icon-bot');
+const chatBot = document.querySelector('.chat-bot');
+const chatMenuBot = document.querySelector('.menu-chat');
+const xClose = document.querySelector('.close');
+const chat = document.querySelector('.chat');
+const inputChat = document.querySelector('.input-chat');
+const enviarButton = document.querySelector('.enviar-button');
+
+//variaveis do chat bot
+let msg_contexto = [];
+
+//abrir o chat bot
+iconBot.addEventListener('click', () => {
+    if (window.getComputedStyle(chatBot).display === 'none') {
+        chatBot.style.display = 'block';
+        chatMenuBot.style.display = 'flex';
+        xClose.style.display = 'flex';
+        chat.style.display = 'flex';
+        inputChat.style.display = 'block';
+        enviarButton.style.display = 'block';
+    }
+    
+})
+
+//fechar o chat bot
+
+xClose.addEventListener('click', () => {
+        chatBot.style.display = 'none';
+        
+
+    })
+
+
+//enviar mensagem   
+
+enviarButton.addEventListener('click', enviarMensagem);
+
+// 2. Adiciona o listener para a tecla pressionada no campo de input
+inputChat.addEventListener('keydown', function(event) {
+    // Verifica se a tecla pressionada foi a "Enter"
+    if (event.key === 'Enter') {
+        // Impede o comportamento padrão da tecla Enter (que seria quebrar a linha ou submeter um formulário)
+        event.preventDefault(); 
+        
+        // Chama a mesma função do clique
+        enviarMensagem();
+    }
+});
+function enviarMensagem(){
+    if(inputChat.value.trim() === ''){
+        return;
+    }
+    const msg = inputChat.value;
+    const criardiv = document.createElement('div');
+    
+    criardiv.classList.add('msg-user', 'atual');
+    chat.appendChild(criardiv);
+    const msgAtual = document.querySelector('.atual');
+    msgAtual.textContent = msg;
+    inputChat.value = '';
+    msgAtual.classList.remove('atual');
+    msg_contexto.push({"role": "user", "content": msg})
+    chamarChatBotN8N();
+
+}
+
+async function chamarChatBotN8N(){
+    const keyn8nchat = "http://localhost:5678/webhook/a8c913b0-1f6b-45ef-a3bc-1ec29263ee13"
+
+    try{
+        const response = await fetch(keyn8nchat, {
+            method: 'POST',
+            headers: {},
+            body: JSON.stringify(msg_contexto)
+        })
+
+        if(!response.ok){
+            console.log("algo errado com o resonse", response)
+        }
+        const responseDATA= await response.json()
+        const responseBody = responseDATA.respostaFinal;
+        const criardiv = document.createElement('div');
+    
+        criardiv.classList.add('msg-IA', 'atual');
+        chat.appendChild(criardiv);
+        const msgAtual = document.querySelector('.atual');
+        msgAtual.textContent = responseBody;
+        inputChat.value = '';
+        msgAtual.classList.remove('atual');
+        msg_contexto.push({"role": "IA", "content": responseBody})
+        
+        
+    }
+    catch(error){
+        console.log("erro ao enviar ao chatbot do n8n:", error)
+    }
+}
